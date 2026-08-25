@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Best Friend ❤️</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 500px;
+        background: white;
+        padding: 35px 25px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: 32px;
+    }
+
+    .emoji {
+        font-size: 70px;
+        animation: shake 2s infinite;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(8deg); }
+        75% { transform: rotate(-8deg); }
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    button {
+        border: none;
+        padding: 14px 25px;
+        margin: 10px;
+        border-radius: 30px;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #forgiveBtn {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #forgiveBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #angryBtn {
+        background: #ddd;
+        color: #333;
+        position: relative;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 25px;
+        animation: float 4s linear forwards;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(-500px);
+            opacity: 0;
+        }
+    }
+
+    .final-message {
+        color: #ff4d6d;
+        font-size: 22px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="emoji" id="emoji">🥺</div>
+
+    <h1 id="title">Hey Shreyaa...</h1>
+
+    <p id="message">
+        I know you're angry because I replied late 😭<br><br>
+
+        But please believe me, I never meant to ignore you.
+        Sometimes I reply late, but you're never unimportant to me. ❤️
+    </p>
+
+    <div id="buttons">
+        <button id="forgiveBtn" onclick="forgiveMe()">
+            Okay, I Forgive You 🤍
+        </button>
+
+        <button id="angryBtn" onmouseover="moveButton()">
+            Still Angry 😤
+        </button>
+    </div>
+
+    <div id="final" class="hidden">
+        <p class="final-message">
+            YAYYYYY!!! 🥹❤️<br><br>
+
+            Thank you for forgiving me!<br>
+            I'll try not to reply this late again 😭🤞<br><br>
+
+            Now please stop being angry and smile tu hastana khup chan distes” 😂❤️
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+function forgiveMe() {
+
+    document.getElementById("emoji").innerHTML = "🥹❤️";
+
+    document.getElementById("title").innerHTML =
+    "Thank Youuu Bestie!";
+
+    document.getElementById("message").innerHTML =
+    "See? I knew you couldn't stay angry at me forever 😂❤️";
+
+    document.getElementById("buttons").style.display = "none";
+
+    document.getElementById("final").classList.remove("hidden");
+
+    for(let i = 0; i < 30; i++) {
+        createHeart();
+    }
+}
+
+function moveButton() {
+
+    const button = document.getElementById("angryBtn");
+
+    const x = Math.random() * 250 - 125;
+    const y = Math.random() * 120 - 60;
+
+    button.style.transform =
+    `translate(${x}px, ${y}px)`;
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+    Math.random() * window.innerWidth + "px";
+
+    heart.style.top =
+    window.innerHeight + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+</script>
+
+</body>
+</html>
